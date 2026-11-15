@@ -38,6 +38,8 @@ def test_the_largest_allowed_mission_is_solved():
     assert optimum(random_mission(MAX_TARGETS, 1, seed=0)) > 0
 
 
-def test_a_single_wind_scenario_that_is_not_calm_is_refused_too():
+@pytest.mark.parametrize("factor", [1.2, 1.000001, 0.999999])
+def test_a_single_wind_scenario_that_is_not_exactly_calm_is_refused_too(factor):
+    # a wind a hair slower than calm already costs the round trip of 6 its target: refuse it
     with pytest.raises(ValueError, match="deterministic"):
-        optimum(line(6.0, wind=[[1.2]]))
+        optimum(line(6.0, wind=[[factor]]))

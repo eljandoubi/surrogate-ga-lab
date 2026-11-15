@@ -67,7 +67,8 @@ MUTANTS = [
     ),
     # exact.py
     ("E01", "exact", "if n > MAX_TARGETS:", "if n >= MAX_TARGETS:"),
-    ("E02", "exact", "or not np.allclose(mission.wind, 1.0)", "or False"),
+    ("E02", "exact", "or not np.all(mission.wind == 1.0)", "or False"),
+    ("E13", "exact", "np.all(mission.wind == 1.0)", "np.allclose(mission.wind, 1.0)"),
     ("E03", "exact", "path[1 << j][j] = home[j]", "path[1 << j][j] = 0.0"),
     (
         "E04",

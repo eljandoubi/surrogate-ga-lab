@@ -16,7 +16,7 @@ def optimum(mission: Mission) -> float:
     n, drones = mission.n, mission.uavs
     if n > MAX_TARGETS:
         raise ValueError(f"at most {MAX_TARGETS} targets")
-    if mission.wind.shape[0] != 1 or not np.allclose(mission.wind, 1.0):
+    if mission.wind.shape[0] != 1 or not np.all(mission.wind == 1.0):
         raise ValueError("the exact optimum needs the deterministic mission")
     full = 1 << n
     inf = float("inf")
