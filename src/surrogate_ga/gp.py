@@ -31,7 +31,9 @@ def sq_dist(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 class GaussianProcess:
     """Zero-mean process on standardized targets, RBF kernel with the median pairwise distance as
-    length scale. `predict` returns the posterior mean and standard deviation."""
+    length scale. `predict` returns the posterior mean and the standard deviation of a new noisy
+    observation: the jitter that keeps the kernel matrix positive definite is part of the prior
+    variance, so at a training point the deviation is about its square root, not zero."""
 
     def __init__(self, noise: float = 1e-4):
         self.noise = noise
