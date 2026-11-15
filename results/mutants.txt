@@ -1,0 +1,94 @@
+M01  killed
+M02  killed
+M03  killed
+M04  killed
+M05  killed
+M06  killed
+M07  killed
+M08  killed
+M09  killed
+M10  killed
+M11  killed
+M12  killed
+M13  killed
+M14  killed
+M15  killed
+M16  killed
+E01  killed
+E02  killed
+E13  killed
+E03  killed
+E04  killed
+E05  killed
+E06  killed
+E07  killed
+E08  killed
+E09  killed
+E10  killed
+E11  killed
+E12  killed
+G01  killed
+G02  killed
+G03  killed
+G04  killed
+G05  killed
+G06  killed
+G07  killed
+G08  killed
+G09  killed
+G10  killed
+G11  killed
+G12  killed
+G13  killed
+G14  killed
+G15  killed
+S01  killed
+S02  killed
+S03  killed
+S04  killed
+S05  killed
+S06  killed
+S07  killed
+S08  killed
+S09  killed
+S10  killed
+S11  killed
+S12  killed
+S13  killed
+S14  killed
+S15  killed
+S16  killed
+S17  killed
+S18  killed
+S19  killed (timeout)
+S20  killed (timeout)
+S21  killed (timeout)
+S22  killed (timeout)
+S23  killed (timeout)
+S24  killed
+S25  killed
+S26  killed (timeout)
+S27  killed
+S28  killed
+S29  killed
+S30  killed
+S31  killed
+S32  killed
+S33  killed
+S34  killed
+S35  killed
+S36  killed
+S37  killed
+S38  killed (timeout)
+S39  killed
+B01  killed
+B02  killed
+B03  killed
+B04  killed
+B05  killed
+B06  killed
+B07  killed
+B08  killed
+
+91 of 91 mutants killed
+7 of them by a timeout (a search that never ends): S19 S20 S21 S22 S23 S26 S38

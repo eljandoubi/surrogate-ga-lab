@@ -242,7 +242,9 @@ def mutated_copy(mutant: tuple, into: pathlib.Path) -> None:
         shutil.copytree(ROOT / folder, into / folder, ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy(ROOT / "pyproject.toml", into / "pyproject.toml")
     target = into / "src" / "surrogate_ga" / f"{name}.py"
-    target.write_text(apply(target.read_text(), old, new, *which), encoding="utf-8")
+    mutated = apply(target.read_text(), old, new, *which)
+    compile(mutated, str(target), "exec")  # a mutant that does not even parse would be a false kill
+    target.write_text(mutated, encoding="utf-8")
 
 
 def tests_pass(folder: pathlib.Path) -> str:
@@ -251,7 +253,11 @@ def tests_pass(folder: pathlib.Path) -> str:
         done = subprocess.run(command, cwd=folder, capture_output=True, text=True, timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
         return "killed (timeout)"
-    return "SURVIVED" if done.returncode == 0 else "killed"
+    if done.returncode == 0:
+        return "SURVIVED"
+    # pytest exit code 1: some tests failed. 2 (interrupted, collection error), 3 (internal error),
+    # 4 (usage) and 5 (no test) mean a broken mutant or a broken harness, which is not a kill.
+    return "killed" if done.returncode == 1 else f"ERROR (pytest exit {done.returncode})"
 
 
 def run(mutant: tuple) -> tuple[str, str]:
@@ -284,10 +290,13 @@ def main(argv: list[str]) -> int:
         for mutant_id, verdict in pool.map(run, chosen):
             results[mutant_id] = verdict
             print(f"{mutant_id}  {verdict}", flush=True)
-    alive = sorted(i for i, v in results.items() if v == "SURVIVED")
+    alive = sorted(i for i, v in results.items() if not v.startswith("killed"))
+    timeouts = sorted(i for i, v in results.items() if "timeout" in v)
     print(f"\n{len(results) - len(alive)} of {len(results)} mutants killed")
+    if timeouts:
+        print(f"{len(timeouts)} of them by a timeout (a search that never ends):", *timeouts)
     if alive:
-        print("survived:", ", ".join(alive))
+        print("not killed:", ", ".join(f"{i} ({results[i]})" for i in alive))
     return 1 if alive else 0
 
 
